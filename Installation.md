@@ -90,3 +90,9 @@ Example configuration for Nginx:
             fastcgi_pass /var/run/php5-fpm.sock;
         }
     }
+
+######In a subdirectory of another site
+
+In order to run the project in a subdirectory of an existing site [the configuration](https://github.com/PeeHaa/OpCacheGUI/blob/master/init.example.php) needs to be change to use querystring URLs.
+
+    $uriScheme = Router::QUERY_STRING;
