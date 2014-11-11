@@ -4,8 +4,7 @@ If you would like to see a feature or you have found a bug please add [an issue]
 
 ### Translating
 
-When adding a new translation always base the translation of the English (`en.php`) [translation file](https://github.com/PeeHaa/OpCacheGUI/tree/master/texts) in master.  
-To create a new translation simply copy the file and give it the name of the language.
+When adding a new translation always base the translation of the English (`en.php`) [translation file](https://github.com/PeeHaa/OpCacheGUI/tree/master/texts) in master. To create a new translation simply copy the file and give it the name of the language.
 
 ### Contributing code
 
