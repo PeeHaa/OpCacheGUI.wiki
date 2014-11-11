@@ -28,7 +28,9 @@ It is advised to [change the error reporting](https://github.com/PeeHaa/OpCacheG
 
     ini_set('date.timezone', 'Europe/Amsterdam');
 
-Change [the language](https://github.com/PeeHaa/OpCacheGUI/blob/master/init.example.php#L39) if you want to have the application run in your localized language. Currently supported languages are: English, Dutch and German.
+Change [the language](https://github.com/PeeHaa/OpCacheGUI/blob/master/init.example.php#L39) if you want to have the application run in your localized language. Currently supported languages are: English (en), Dutch (nl) and German (de).
+
+    $translator = new FileTranslator(__DIR__ . '/texts', 'en');
 
 Choose a [URL scheme](https://github.com/PeeHaa/OpCacheGUI/blob/master/init.example.php#L44). Currently there is a choice between using URL paths (e.g. `http://yourdomain.com/configuration`) and querystrings (e.g. `http://yourdomain.com?configuration`).  
 When using URL paths the webserver must support URL rewriting and all requests has to be rewritten to go through the `/public/index.php` file.
