@@ -38,12 +38,17 @@ When using URL paths the webserver must support URL rewriting and all requests h
     $uriScheme = Router::URL_REWRITE;
 
 It is possible (and in most cases advised) to require users to log in before granting them access to the GUI. In order to setup authentication a [username and password](https://github.com/PeeHaa/OpCacheGUI/blob/master/init.example.php#L50-L51) need to added.  
-The password should be a [`password_hash`](http://php.net/manual/en/ref.password.php) compatible hash. To disable authentication (allowing users access with logging in) simply clear the username and password:
+The password should be a [`password_hash`](http://php.net/manual/en/ref.password.php) compatible hash. To disable authentication (allowing users access without logging in) simply clear the username and password:
 
     $login = [
-        'username' => '',
-        'password' => '',
+        'username'  => '',
+        'password'  => '',
+        'whitelist' => [
+            'localhost',
+        ],
     ];
+
+The `whitelist` key in the `$login` array contains a list of (IP) addresses which are allowed to log in. For more information about the supported IP addresses and ranges see the [Whitelist chapter](https://github.com/PeeHaa/OpCacheGUI/wiki/Whitelist) of the wiki.
 
 Once the changes are made point the [`init.deployment.php` file to the correct file](https://github.com/PeeHaa/OpCacheGUI/blob/master/init.deployment.php#L14):
 
