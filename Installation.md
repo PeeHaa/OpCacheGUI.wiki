@@ -11,7 +11,7 @@ Download the latest tagged [release](https://github.com/PeeHaa/OpCacheGUI/releas
 
 ######Composer
 
-    php composer.phar require peehaa/opcachegui:1.0.0-rc4
+    php composer.phar require peehaa/opcachegui:1.0.0-rc5
 
 ###Setting up the project
 
