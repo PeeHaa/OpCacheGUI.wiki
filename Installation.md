@@ -1,21 +1,19 @@
-###Getting the project
--
-
-######Git clone
+## Getting the project
+### Git clone
 
     git clone https://github.com/PeeHaa/OpCacheGUI.git
 
-######Download a tagged release
+### Download a tagged release
 
 Download the latest tagged [release](https://github.com/PeeHaa/OpCacheGUI/releases).
 
-######Composer
+### Composer
 
     php composer.phar require peehaa/opcachegui:1.0.1
 
-###Setting up the project
+## Setting up the project
 
-######Setting up the environment
+### Setting up the environment
 
 Copy the file `init.example.php` in the root of the project (i.e. init.production.php) and make the changes needed for the environment.
 
@@ -54,14 +52,14 @@ Once the changes are made point the [`init.deployment.php` file to the correct f
 
     require_once __DIR__ . '/init.production.php';
 
-###Setting up the webserver
+### Setting up the webserver
 
 There are two ways to run the project.
 
 1. Under a dedicated (sub)domain
 2. In a subdirectory of another site
 
-######Under a dedicated (sub)domain
+#### Under a dedicated (sub)domain
 
 When running the project under a dedicated (sub)domain the webserver need to be set up. Note that when you want to use URL paths (e.g. `http://yourdomain.com/configuration`) your webserver needs to support a way to rewrite URLs.
 
@@ -100,7 +98,7 @@ Example configuration for Nginx:
         }
     }
 
-######In a subdirectory of another site
+#### In a subdirectory of another site
 
 In order to run the project in a subdirectory of an existing site [the configuration](https://github.com/PeeHaa/OpCacheGUI/blob/master/init.example.php) needs to be change to use querystring URLs.
 
