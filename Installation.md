@@ -63,7 +63,7 @@ There are two ways to run the project.
 
 When running the project under a dedicated (sub)domain the webserver need to be set up. Note that when you want to use URL paths (e.g. `http://yourdomain.com/configuration`) your webserver needs to support a way to rewrite URLs.
 
-Example configuration for Apache:
+Example configuration for Apache 2.2-:
 
     <VirtualHost *:80>
       ServerName opcache.yourdomain.com
@@ -78,7 +78,23 @@ Example configuration for Apache:
       RewriteEngine on
       RewriteCond %{REQUEST_FILENAME} !-f
       RewriteCond %{REQUEST_FILENAME} !-d
-      RewriteRule ^ index.php [L]
+      RewriteRule ^(.*)$ /index.php [L,QSA]
+
+    </VirtualHost>
+
+Example configuration for Apache 2.4+:
+
+    <VirtualHost *:80>
+      ServerName opcache.yourdomain.com
+      DocumentRoot "/path/to/OpcacheGUI/public"
+
+      <Directory "/path/to/OpcacheGUI/public">
+        Options Indexes FollowSymLinks
+        AllowOverride All
+      </Directory>
+
+      # This is only needed when using URL paths
+      FallbackResource /index.php
 
     </VirtualHost>
 
