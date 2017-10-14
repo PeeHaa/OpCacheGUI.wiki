@@ -17,7 +17,7 @@ Download the latest tagged [release](https://github.com/PeeHaa/OpCacheGUI/releas
 
 Copy the file `config.sample.php` in the root of the project (as config.php) and make the changes needed for your environment.
 
-It is advised to [change the error reporting](https://github.com/PeeHaa/OpCacheGUI/blob/master/init.example.php#L28-L29) to log errors instead of displaying them on the page in production environments.
+It is advised to [change the error reporting](https://github.com/PeeHaa/OpCacheGUI/blob/master/config.sample.php#L49-L51) to log errors instead of displaying them on the page in production environments.
 
     'display_errors' => 'Off',
     'log_errors'     => 'On'
