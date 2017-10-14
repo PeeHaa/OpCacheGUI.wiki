@@ -15,42 +15,36 @@ Download the latest tagged [release](https://github.com/PeeHaa/OpCacheGUI/releas
 
 ### Setting up the environment
 
-Copy the file `init.example.php` in the root of the project (i.e. init.production.php) and make the changes needed for the environment.
+Copy the file `config.sample.php` in the root of the project (as config.php) and make the changes needed for your environment.
 
 It is advised to [change the error reporting](https://github.com/PeeHaa/OpCacheGUI/blob/master/init.example.php#L28-L29) to log errors instead of displaying them on the page in production environments.
 
-    ini_set('display_errors', 0);
-    ini_set('log_errors', 1);
+    'display_errors' => 'Off',
+    'log_errors'     => 'On'
 
-[Change the timezone](https://github.com/PeeHaa/OpCacheGUI/blob/master/init.example.php#L34) to your timezone.
+[Change the timezone](https://github.com/PeeHaa/OpCacheGUI/blob/master/config.sample.php#L48) to your timezone.
 
-    ini_set('date.timezone', 'Europe/Amsterdam');
+    'timezone' => 'Europe/Amsterdam'
 
-Change [the language](https://github.com/PeeHaa/OpCacheGUI/blob/master/init.example.php#L39) if you want to have the application run in your localized language. Currently supported languages are: English (en), Dutch (nl), German (de), French (fr), Danish (da), Spanish (es), Italian (it) and Russian (su).
+Change [the language](https://github.com/PeeHaa/OpCacheGUI/blob/master/config.sample.php#L47) if you want to have the application run in your localized language. Currently supported languages are: English (en), Dutch (nl), German (de), French (fr), Danish (da), Spanish (es), Italian (it) and Russian (su).
 
-    $translator = new FileTranslator(__DIR__ . '/texts', 'en');
+    'language' => 'en'
 
-Choose a [URL scheme](https://github.com/PeeHaa/OpCacheGUI/blob/master/init.example.php#L44). Currently there is a choice between using URL paths (e.g. `http://yourdomain.com/configuration`) and querystrings (e.g. `http://yourdomain.com?configuration`).  
+Choose a [URL scheme](https://github.com/PeeHaa/OpCacheGUI/blob/master/config.sample.php#L52). Currently you can choose between using URL paths (e.g. `http://yourdomain.com/configuration`) or query strings (e.g. `http://yourdomain.com?configuration`).  
 When using URL paths the webserver must support URL rewriting and all requests has to be rewritten to go through the `/public/index.php` file.
 
-    $uriScheme = Router::URL_REWRITE;
+    'uri_scheme' => Router::URL_REWRITE
 
-It is possible (and in most cases advised) to require users to log in before granting them access to the GUI. In order to setup authentication a [username and password](https://github.com/PeeHaa/OpCacheGUI/blob/master/init.example.php#L50-L51) need to added.  
+It is possible (and in most cases advised) to require users to log in before granting them access to the GUI. In order to setup authentication a [username and password](https://github.com/PeeHaa/OpCacheGUI/blob/master/config.sample.php#L42-L43) needs to be added.  
 The password should be a [`password_hash`](http://php.net/manual/en/ref.password.php) compatible hash. To disable authentication (allowing users access without logging in) simply clear the username and password:
 
-    $login = [
-        'username'  => '',
-        'password'  => '',
-        'whitelist' => [
-            'localhost',
-        ],
-    ];
+    'username'  => '',
+    'password'  => '',
+    'whitelist' => [
+        'localhost',
+    ]
 
-The `whitelist` key in the `$login` array contains a list of (IP) addresses which are allowed to log in. For more information about the supported IP addresses and ranges see the [Whitelist chapter](https://github.com/PeeHaa/OpCacheGUI/wiki/Whitelist) of the wiki.
-
-Once the changes are made point the [`init.deployment.php` file to the correct file](https://github.com/PeeHaa/OpCacheGUI/blob/master/init.deployment.php#L14):
-
-    require_once __DIR__ . '/init.production.php';
+The `whitelist` key in the configuration array contains a list of (IP) addresses which are allowed to log in. For more information about the supported IP addresses and ranges see the [Whitelist chapter](https://github.com/PeeHaa/OpCacheGUI/wiki/Whitelist) of the wiki.
 
 ### Setting up the webserver
 
@@ -110,12 +104,12 @@ Example configuration for Nginx:
 
         location ~* \.php$ {
             include fastcgi_params;
-            fastcgi_pass /var/run/php5-fpm.sock;
+            fastcgi_pass /var/run/php-fpm.sock;
         }
     }
 
 #### In a subdirectory of another site
 
-In order to run the project in a subdirectory of an existing site [the configuration](https://github.com/PeeHaa/OpCacheGUI/blob/master/init.example.php) needs to be change to use querystring URLs.
+In order to run the project in a subdirectory of an existing site [the configuration](https://github.com/PeeHaa/OpCacheGUI/blob/master/config.sample.php#L52) needs to be change to use query string URLs.
 
-    $uriScheme = Router::QUERY_STRING;
+    'uri_scheme' => Router::QUERY_STRING
