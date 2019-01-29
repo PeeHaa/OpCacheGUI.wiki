@@ -26,7 +26,7 @@ It is advised to [change the error reporting](https://github.com/PeeHaa/OpCacheG
 
     'timezone' => 'Europe/Amsterdam'
 
-Change [the language](https://github.com/PeeHaa/OpCacheGUI/blob/master/config.sample.php#L47) if you want to have the application run in your localized language. Currently supported languages are: English (en), Dutch (nl), German (de), French (fr), Danish (da), Spanish (es), Italian (it) and Russian (su).
+Change [the language](https://github.com/PeeHaa/OpCacheGUI/blob/master/config.sample.php#L47) if you want to have the application run in your localized language. Currently supported languages are: English (en), Dutch (nl), German (de), French (fr), Danish (da), Spanish (es), Italian (it) and Russian (ru).
 
     'language' => 'en'
 
