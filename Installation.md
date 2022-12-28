@@ -100,7 +100,7 @@ Example configuration for Nginx:
         root        /path/to/OpcacheGUI/public;
 
         # This is only needed when using URL paths
-        try_files $uri $uri/ /index.php;
+        try_files $uri /index.php;
 
         location ~* \.php$ {
             include fastcgi_params;
